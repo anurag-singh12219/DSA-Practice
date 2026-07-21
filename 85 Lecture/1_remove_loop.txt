@@ -1,0 +1,106 @@
+//ismee hm phle two pointer se loop check krtr he
+// phir slow=head , fast aur slow ko ko jaha pr se loop start ho rha he wha tk leke aate he
+fir slow ko phirse se ek loop chalayege phir check slow->next!=NULL.
+slow->next=NULL
+/*
+class Node {
+  public:
+    int data;
+    Node* next;
+
+    Node(int val) {
+        data = val;
+        next = nullptr;
+    }
+};
+*/
+class Solution {
+  public:
+    void removeLoop(Node* head) {
+        // code here
+        Node *slow=head, *fast=head;
+        while(fast!=NULL&&fast->next!=NULL)
+        {
+            slow=slow->next;
+            fast=fast->next->next;
+            if(slow==fast)
+            break;
+        }
+        
+        if(fast==NULL||fast->next==NULL)
+        return ;
+        
+        slow=head;
+        while(slow!=fast)
+        {
+            slow=slow->next;
+            fast=fast->next;
+        }
+        while(slow->next!=fast){
+            slow=slow->next;
+        }
+        slow->next=NULL;
+    }
+};
+
+//second method hm phle loop ki length pta krenge phir fast ko slow se utni distance pr head aur slow se rkhenge
+phir same first ki trha
+/*
+class Node {
+  public:
+    int data;
+    Node* next;
+
+    Node(int val) {
+        data = val;
+        next = nullptr;
+    }
+};
+*/
+class Solution {
+  public:
+    void removeLoop(Node* head) {
+        // code here
+        Node *slow=head, *fast=head;
+        while(fast!=NULL&&fast->next!=NULL)
+        {
+            slow=slow->next;
+            fast=fast->next->next;
+            if(slow==fast)
+            break;
+        }
+        
+        if(fast==NULL||fast->next==NULL)
+        return ;
+        
+        //find length of loop
+        slow=fast->next;
+        int count=1;
+        while(slow!=fast)
+        {
+            count++;
+            slow=slow->next;
+        }
+        
+        //loop ke andar kitne node he
+        slow=head;
+        fast=head;
+        //fast ko kitne distance door rkhna hai
+        while(count--)
+        {
+            fast=fast->next;
+        }
+        
+        while(slow!=fast)
+        {
+            slow=slow->next;
+            fast=fast->next;
+        }
+        
+        //bring slow to last node
+        while(slow->next!=fast){
+            slow=slow->next;
+        }
+        slow->next=NULL;
+    }
+};

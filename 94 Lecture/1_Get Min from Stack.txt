@@ -1,0 +1,42 @@
+//
+taking extra stack for min
+class SpecialStack {
+public:
+    stack<int> st1; // main stack
+    stack<int> st2; // min stack
+
+    SpecialStack() {}
+
+    void push(int x) {
+        st1.push(x);
+
+        // push minimum till now into st2
+        if (st2.empty())
+            st2.push(x);
+        else
+            st2.push(min(x, st2.top()));
+    }
+
+    void pop() {
+        if (!st1.empty()) {
+            st1.pop();
+            st2.pop();
+        }
+    }
+
+    int peek() {
+        if (st1.empty())
+            return -1;
+        return st1.top();
+    }
+
+    bool isEmpty() {
+        return st1.empty();
+    }
+
+    int getMin() {
+        if (st1.empty())
+            return -1;
+        return st2.top();
+    }
+};

@@ -1,0 +1,41 @@
+/**
+ * @input A : String termination by '\0'
+ * 
+ * @Output string. Make sure the string ends with null character
+ */
+char* solve(char* A) {
+    string b="";
+    queue<char>q;
+    vector<int>repeat(26,0);
+    
+    for(int i=0; i<A.size(); i++)
+    {
+        if(repeat[A[i]-'a']>=1)
+        {
+            repeat[A[i]-'a']++;
+        
+            while(!q.empty()&&repeat[q.front()-'a']>1)
+            {
+                q.pop();
+            }
+            if(q.empty())
+            b+='#';
+            else
+            b+=q.front();
+        }
+        else
+        {
+            repeat[A[i]-'a']++;
+            q.push(A[i]);
+            
+            while(repeat[q.front()-'a']>1)
+            {
+                q.pop();
+            }
+            
+            
+            b+=q.front();
+        }
+        return b;
+    }
+}

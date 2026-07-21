@@ -1,0 +1,50 @@
+//isme hm phle two pointer ka use krte he slow and fast and jaha pr dono eqaul hote to to hm phir slow ko dobara traverse krenge
+start me ek count =1 lenge jo batayega ek node count ho gyi he aur slow ko ek next ko point krenge ohir loop chalayege jb tkl slow == fat nhi ho jat aur 
+count ko +_+ KRENGE 
+jb slow == fast ho jayega to loop se bahar se aaajyege
+aur count ko return kr denge
+
+
+/*
+class Node {
+ public:
+    int data;
+    Node *next;
+
+    Node(int x) {
+        data = x;
+        next = NULL;
+    }
+};
+*/
+
+class Solution {
+  public:
+    int lengthOfLoop(Node *head) {
+        // code here
+        Node *slow=head;
+        Node *fast=head;
+        while(fast!=NULL&&fast->next!=NULL)
+        {
+            slow=slow->next;
+            fast=fast->next->next;
+            if(slow==fast)
+            break;
+        }
+        
+        //yaha pr check krenge ki hmne break kiya he ya fast null or fast->next to null nhi he agar hoga to return 0 krenge
+        
+        if(fast==NULL||fast->next==NULL)
+        return 0;
+        
+        //count krenge loop length
+        int count=1;
+        slow=fast->next;
+        while(slow!=fast)
+        {
+            count++;
+            slow=slow->next;
+        }
+        return count;
+    }
+};

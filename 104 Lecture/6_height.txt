@@ -1,0 +1,62 @@
+//Node based height
+
+class Solution {
+  public:
+    int height(Node* root) {
+        // code here
+        if(root==NULL)
+        return 0;
+        
+        return 1+max(height(root->left),height(root->right));
+    }
+};
+
+
+//second edge based hight
+/*
+class Node {
+public:
+    int data;
+    Node* left;
+    Node* right;
+
+    Node(int val) {
+        data = val;
+        left = right = NULL;
+    }
+};
+*/
+
+class Solution {
+  public:
+    int height(Node* root) {
+        // code here
+        if(root==NULL)
+        return -1;
+        
+        return 1+max(height(root->left),height(root->right));
+    }
+};
+
+//level order
+int height(Node* root) {
+    if(!root) return -1;
+
+    queue<Node*> q;
+    q.push(root);
+    int height = -1;
+
+    while(!q.empty()) {
+        int size = q.size();
+        height++;
+
+        while(size--) {
+            Node* temp = q.front();
+            q.pop();
+
+            if(temp->left) q.push(temp->left);
+            if(temp->right) q.push(temp->right);
+        }
+    }
+    return height;
+}

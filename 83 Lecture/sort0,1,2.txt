@@ -1,0 +1,115 @@
+/* Node is defined as
+  class Node {
+  public:
+    int data;
+    Node* next;
+
+    Node(int x) {
+        data = x;
+        next = nullptr;
+    }
+};
+*/
+class Solution {
+  public:
+    Node* segregate(Node* head) {
+        // code here
+        int count0=0, count1=0, count2=0;
+        
+        Node *curr=head;
+        while(curr)
+        {
+            if(curr->data==0)
+            count0++;
+            else if(curr->data==1)
+            count1++;
+            else
+            count2++;
+            
+            curr=curr->next;
+        }
+        
+        curr=head;
+        
+        while(count0--)
+        {
+            curr->data=0;
+            curr=curr->next;
+        }
+        while(count1--)
+        {
+            curr->data=1;
+            curr=curr->next;
+        }
+        while(count2--)
+        {
+            curr->data=2;
+            curr=curr->next;
+        }
+        
+        return head;
+    }
+};
+
+
+//second method by storing at three different head pointer seperately
+class Solution {
+public:
+    Node* segregate(Node* head) {
+        if (!head) return head;
+
+        Node *head0 = NULL, *head1 = NULL, *head2 = NULL;
+        Node *temp0 = NULL, *temp1 = NULL, *temp2 = NULL;
+
+        Node *curr = head;
+
+        while (curr) {
+            Node* nextNode = curr->next; // store next node
+            curr->next = NULL;           // detach current node
+
+            if (curr->data == 0) {
+                if (!head0) {
+                    head0 = temp0 = curr;
+                } else {
+                    temp0->next = curr;
+                    temp0 = curr;
+                }
+            }
+            else if (curr->data == 1) {
+                if (!head1) {
+                    head1 = temp1 = curr;
+                } else {
+                    temp1->next = curr;
+                    temp1 = curr;
+                }
+            }
+            else { // data == 2
+                if (!head2) {
+                    head2 = temp2 = curr;
+                } else {
+                    temp2->next = curr;
+                    temp2 = curr;
+                }
+            }
+            curr = nextNode;
+        }
+
+        // connect lists using if-else (no ternary)
+        if (temp0) {
+            if (head1) {
+                temp0->next = head1;
+            } else {
+                temp0->next = head2;
+            }
+        }
+
+        if (temp1) {
+            temp1->next = head2;
+        }
+
+        // return correct head
+        if (head0) return head0;
+        else if (head1) return head1;
+        else return head2;
+    }
+};

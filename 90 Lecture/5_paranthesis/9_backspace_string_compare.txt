@@ -1,0 +1,51 @@
+//
+class Solution {
+public:
+    string remove(string a)
+    {
+        stack<char>st;
+        for(int i=0; i<a.size(); i++)
+        {
+            if(a[i]=='#')
+            {
+                if(!st.empty())
+                st.pop();
+            }
+            else
+            st.push(a[i]);
+        }
+        string s;
+        while(!st.empty())
+        {
+            s.push_back(st.top());
+            st.pop();
+        }
+        return s;
+
+    }
+    bool backspaceCompare(string s, string t) {
+        return remove(s)==remove(t);
+    }
+};
+
+//second
+class Solution {
+public:
+    string build(string s) {
+        string res = "";
+
+        for (char c : s) {
+            if (c == '#') {
+                if (!res.empty())
+                    res.pop_back();
+            } else {
+                res.push_back(c);
+            }
+        }
+        return res;
+    }
+
+    bool backspaceCompare(string s, string t) {
+        return build(s) == build(t);
+    }
+};

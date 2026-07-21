@@ -1,0 +1,96 @@
+//first method preorder  traverasal
+/*
+
+Definition for Binary Tree Node
+struct Node
+{
+    int data;
+    struct Node* left;
+    struct Node* right;
+
+    Node(int x){
+        data = x;
+        left = right = NULL;
+    }
+};
+*/
+
+class Solution {
+  public:
+  
+    void Total(Node* node, int &count)
+    {
+        if(!node)
+        return;
+        
+        count++;
+        Total(node->left,count);
+        Total(node->right,count);
+    }
+    int getSize(Node* node) {
+        // code here
+        int count=0;
+        Total(node, count);
+        return count;
+    }
+};
+//second method
+/*
+
+Definition for Binary Tree Node
+struct Node
+{
+    int data;
+    struct Node* left;
+    struct Node* right;
+
+    Node(int x){
+        data = x;
+        left = right = NULL;
+    }
+};
+*/
+
+class Solution {
+  public:
+  
+    int size(Node* node)
+    {
+        if(!node)
+        return 0;
+        
+        return 1+size(node->left)+size(node->right);
+    }
+    int getSize(Node* node) {
+        // code here
+        return size(node);
+    }
+};
+
+//third method is simplification of second method
+/*
+
+Definition for Binary Tree Node
+struct Node
+{
+    int data;
+    struct Node* left;
+    struct Node* right;
+
+    Node(int x){
+        data = x;
+        left = right = NULL;
+    }
+};
+*/
+
+class Solution {
+  public:
+    int getSize(Node* node) {
+        // code here
+        if(!node)
+        return 0;
+        
+        return (1+getSize(node->left)+getSize(node->right));
+    }
+};
