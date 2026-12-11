@@ -1,0 +1,32 @@
+GFG- Count Zeros in Sorted
+
+https://www.geeksforgeeks.org/problems/count-the-zeros2550/1?sortBy=submissions&category%5B%5D=Searching&page=1&difficulty%5B%5D=0
+
+fist method:
+class Solution {
+  public:
+    int countZeroes(vector<int> &arr) {
+        // code here
+        int count = 0;
+        int n=arr.size();
+        int start=0, end = n-1;
+        while(start<=end)
+        {
+            int mid= start+(end-start)/2;
+            
+            if(arr[mid]==0)
+            {
+                count=n-mid;
+                end=mid-1;
+            }
+            else
+            start=mid+1;
+        }
+        return count;
+    }
+};
+
+second method
+int countZeroes(vector<int> &arr) {
+    return arr.end() - lower_bound(arr.begin(), arr.end(), 0, greater<int>());
+}

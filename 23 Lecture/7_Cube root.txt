@@ -1,0 +1,26 @@
+gfg Cube Root
+
+https://www.geeksforgeeks.org/problems/cube-root-of-a-number0915/1?utm_medium=article_practice_tab&utm_campaign=article_practice_tab&utm_source=geeksforgeeks
+
+class Solution {
+  public:
+    int cubeRoot(int n) {
+        int low = 1, high = n, ans = 0;
+        
+        while (low <= high) {
+            long long mid = low + (high - low) / 2;
+            long long cube = mid * mid * mid;
+            
+            if (cube == n) {
+                return mid;
+            } else if (cube < n) {
+                ans = mid;
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+        
+        return ans;
+    }
+};
