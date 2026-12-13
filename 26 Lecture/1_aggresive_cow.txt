@@ -1,0 +1,39 @@
+GFG - Aggressive Cows
+https://www.geeksforgeeks.org/problems/aggressive-cows/1
+
+
+class Solution {
+  public:
+    int aggressiveCows(vector<int> &arr, int k) {
+        // code here
+        sort(arr.begin(), arr.end());
+        
+        int start=1, end = arr.back()-arr.front(), ans=-1, mid;
+
+        while(start<=end)
+        {
+            mid=start+(end-start)/2;
+            
+            int count=1, pos=arr[0];
+            
+            for(int i=1; i<arr.size(); i++)
+            {
+                if(pos+mid<=arr[i])
+                {
+                    pos=arr[i];
+                    count++;
+                }
+            }
+            if(count<k)
+            {
+                end=mid-1;
+            }
+            else
+            {
+                ans=mid;
+                start=mid+1;
+            }
+        }
+        return ans;
+    }
+};
