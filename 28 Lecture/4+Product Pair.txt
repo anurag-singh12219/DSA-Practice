@@ -1,0 +1,30 @@
+gfg- Product Pair
+https://www.geeksforgeeks.org/problems/equal-to-product3836/1?utm_medium=article_practice_tab&utm_campaign=article_practice_tab&utm_source=geeksforgeeks
+
+class Solution {
+  public:
+    bool isProduct(vector<int>& arr, long long target) {
+        // code here
+        unordered_set<long long> seen;
+        
+        for(int x: arr)
+        {
+            if(x==0)
+            {
+                if(target==0) 
+                return true;
+                continue;
+            }
+            
+            if(target % x == 0)
+            {
+                long long need = target / x;
+                if(seen.count(need)){
+                    return true;
+                }
+            }
+            seen.insert(x);
+        }
+        return false;
+    }
+};
