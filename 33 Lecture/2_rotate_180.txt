@@ -1,0 +1,64 @@
+GFG - 
+
+
+by using first reverse through row then column , we can use first reverse column, thn reverse row
+
+class Solution {
+  public:
+    void rotateMatrix(vector<vector<int>>& mat) {
+        // Code here
+        int n=mat.size();
+        for(int i=0; i<n; i++)
+        {
+            int start=0, end=n-1;
+            while(start<end)
+            {
+                swap(mat[i][start], mat[i][end]);
+                start++, end--;
+            }
+        }
+        
+        for(int j=0; j<n; j++)
+        {
+            int top=0, bottom=n-1;
+            while(top<bottom)
+            {
+                swap(mat[top][j], mat[bottom][j]);
+                top++, bottom--;
+            }
+        }
+    }
+};
+
+
+//second by first trnspose then, reverse by column then again transpose, then agai reverse
+class Solution {
+  public:
+    void rotateM(vector<vector<int>>& mat){
+        int n=mat.size();
+        //tranpose first
+        for(int i=0; i<n-1; i++)
+        {
+            for(int j=i+1; j<n; j++)
+            {
+                swap(mat[i][j], mat[j][i]);
+            }
+        }
+        
+        //reverse by column
+        for(int j=0; j<n; j++)
+        {
+            int start=0, end=n-1;
+            while(start<end){
+                swap(mat[start][j], mat[end][j]);
+                start++;
+                end--;
+            }
+        }
+    }
+    void rotateMatrix(vector<vector<int>>& mat) {
+        // code here
+        rotateM(mat);
+        rotateM(mat);
+    }
+};
