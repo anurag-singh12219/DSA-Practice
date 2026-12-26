@@ -1,0 +1,143 @@
+42. Trapping Rain Water
+https://leetcode.com/problems/trapping-rain-water/
+
+
+First method
+
+class Solution {
+public:
+    int trap(vector<int>& height) {
+        int n=height.size();
+        vector<int> maxLeft(n,0);
+        vector<int> maxRight(n,0);
+
+        int maxV=0;
+        for(int i=1; i<n; i++)
+        {
+            maxV=max(maxV, height[i-1]);
+            maxLeft[i]=maxV;
+        }
+
+        maxV=0;
+        for(int i=n-2; i>=0; i--)
+        {
+            maxV=max(maxV, height[i+1]);
+            maxRight[i]=maxV;
+        }
+
+        int total=0;
+        for(int i=0; i<n; i++)
+        {
+            int minHeight=min(maxLeft[i], maxRight[i]);
+            if(minHeight>height[i])
+            {
+                total+=minHeight-height[i];
+            }
+        }
+        return total;
+    }
+};
+
+
+2
+class Solution {
+public:
+    int trap(vector<int>& height) {
+        int n=height.size();
+        vector<int> maxLeft(n,0);
+        vector<int> maxRight(n,0);
+
+        for(int i=1; i<n; i++)
+        {
+            maxLeft[i]=max(maxLeft[i-1],height[i-1]);
+        }
+
+        for(int i=n-2; i>=0; i--)
+        {
+            maxRight[i]=max(maxRight[i+1], height[i+1]);
+        }
+
+        int total=0;
+        for(int i=0; i<n; i++)
+        {
+            int minHeight=min(maxLeft[i], maxRight[i]);
+            if(minHeight>height[i])
+            {
+                total+=minHeight-height[i];
+            }
+        }
+        return total;
+    }
+};
+
+Third without taking extra space (Optimised Solution)
+class Solution {
+public:
+    int trap(vector<int>& height) {
+        int n=height.size();
+        int leftMax=0, rightMax=0;
+        int maxV=0;
+        for(int i=1; i<n; i++)
+        {
+            if(height[maxV]<height[i])
+            maxV=i;
+        }
+
+        int total=0;
+        for(int i=0; i<maxV; i++)
+        {
+            if(leftMax>height[i])
+            total+=leftMax-height[i];
+            else
+            leftMax=height[i];
+        }
+
+        for(int i=n-1; i>maxV; i--)
+        {
+            if(rightMax>height[i])
+            total+=rightMax-height[i];
+            else
+            rightMax=height[i];
+        }
+        return total;
+    }
+};
+
+most optimised by two pointer
+class Solution {
+public:
+    int trap(vector<int>& height) {
+        int left=0, right=height.size()-1;
+        int leftmax=0, rightmax=0;
+
+        int total=0;
+
+        while(left<right)
+        {
+            if(height[left]<height[right])
+            {
+                if(leftmax>height[left])
+                {
+                    total+=leftmax-height[left];
+                }
+                else
+                leftmax=height[left];
+
+                left++;
+            }
+            else
+            {
+                if(rightmax>height[right])
+                {
+                    total+=rightmax-height[right];
+                }
+                else
+                rightmax=height[right];
+
+                right--;
+            }
+        }
+        return total;
+    }
+};
+

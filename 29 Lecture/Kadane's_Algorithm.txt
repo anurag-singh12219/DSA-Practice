@@ -1,0 +1,18 @@
+GFG - Kadane's Algorithm
+https://www.geeksforgeeks.org/problems/kadanes-algorithm-1587115620/1?utm_medium=ml_article_practice_tab&utm_campaign=article_practice_tab&utm_source=geeksforgeeks
+
+class Solution {
+  public:
+    int maxSubarraySum(vector<int> &arr) {
+        // Code here
+        int n = arr.size();
+        int currentSum=arr[0];
+        int maxSum=arr[0];
+        for(int i=1;i<n;i++)
+        {
+            currentSum=max(arr[i],currentSum+arr[i]);
+            maxSum=max(maxSum, currentSum);
+        }
+        return maxSum;
+    }
+};
