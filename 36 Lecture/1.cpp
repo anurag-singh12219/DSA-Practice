@@ -21,5 +21,10 @@ int main()
     cin>>arr2;
     cout<<arr2;
 
+    string s;    
+    cin>>s;
+    cout<<s;
+
+
     return 0;
 }
