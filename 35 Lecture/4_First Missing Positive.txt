@@ -1,0 +1,49 @@
+Leetcode 41. First Missing Positive
+https://leetcode.com/problems/first-missing-positive/description/
+
+
+class Solution {
+public:
+    int firstMissingPositive(vector<int>& nums) {
+        int n = nums.size();
+        for (int i = 0; i < n; ++i) {
+            while (nums[i] >= 1 && nums[i] <= n && nums[i] != nums[nums[i] - 1]) {
+                swap(nums[i], nums[nums[i] - 1]);
+            }
+        }
+        for (int i = 0; i < n; ++i) {
+            if (nums[i] != i + 1) {
+                return i + 1;
+            }
+        }
+        return n + 1;
+    }
+};
+
+
+class Solution {
+public:
+    int firstMissingPositive(vector<int>& nums) {
+        int n = nums.size();
+        for (int i = 0; i < n; ++i) {
+            if (nums[i] < 1 || nums[i] > n) {
+                nums[i] = 0;
+            }
+        }
+        int M = n + 1;
+        for (int i = 0; i < n; ++i) {
+            int val = nums[i] % M;
+            if (val >= 1 && val <= n) {
+                if (nums[val - 1] < M) {
+                    nums[val - 1] += M;
+                }
+            }
+        }
+        for (int i = 0; i < n; ++i) {
+            if (nums[i] < M) {
+                return i + 1;
+            }
+        }
+        return n + 1;
+    }
+};

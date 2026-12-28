@@ -1,0 +1,85 @@
+gfg - Frequencies in Limited Array
+https://www.geeksforgeeks.org/problems/frequency-of-array-elements-1587115620/1?utm_source=geeksforgeeks&utm_medium=article_practice_tab&utm_campaign=article_practice_tab
+
+
+
+class Solution {
+  public:
+    vector<int> frequencyCount(vector<int>& arr) {
+        // code here
+        int n=arr.size();
+        vector<int>count(n,0);
+        
+        for(int num:arr)
+        {
+            count[num-1]++;
+        }
+        return count;
+        
+    }
+};
+
+
+
+//second method 
+class Solution {
+  public:
+    vector<int> frequencyCount(vector<int>& arr) {
+        // code here
+        int n=arr.size();
+        
+        for(int i=0; i<n; i++)
+        {
+            arr[i]--;
+        }
+        vector<int>count(n,0);
+        
+        for(int i=0; i<n; i++)
+        {
+            arr[arr[i]%n]+=n;
+        }
+        
+        for(int i=0; i<n; i++)
+        {
+            count[i]=arr[i]/n;
+        }
+
+        return count;
+        
+    }
+};
+
+
+//withoout extra space
+class Solution {
+  public:
+    vector<int> frequencyCount(vector<int>& arr) {
+        int n = arr.size();
+        unordered_map<int, int> mp;
+        for (int x : arr) {
+            mp[x]++;
+        }
+        vector<int> count(n, 0);
+        for (int i = 1; i <= n; i++) {
+            count[i - 1] = mp[i];
+        }
+        return count;
+    }
+};
+
+//hashing
+class Solution {
+  public:
+    vector<int> frequencyCount(vector<int>& arr) {
+        int n = arr.size();
+        unordered_map<int, int> mp;
+        for (int x : arr) {
+            mp[x]++;
+        }
+        vector<int> count(n, 0);
+        for (int i = 1; i <= n; i++) {
+            count[i - 1] = mp[i];
+        }
+        return count;
+    }
+};
