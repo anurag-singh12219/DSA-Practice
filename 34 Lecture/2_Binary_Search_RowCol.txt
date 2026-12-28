@@ -1,0 +1,33 @@
+gfg - Search in Sorted Matrix
+
+https://www.geeksforgeeks.org/problems/search-in-a-matrix-1587115621/1?utm_source=geeksforgeeks&utm_medium=article_practice_tab&utm_campaign=article_practice_tab
+
+
+
+
+
+class Solution {
+  public:
+    // Function to search a given number in row-column sorted matrix.
+    bool searchMatrix(vector<vector<int>> &mat, int x) {
+        // code here
+        int row=mat.size(), col=mat[0].size();
+        int i=0, j=col-1;
+        while(i<row && j>=0)
+        {
+            if(mat[i][j]==x)
+            {
+                return 1;
+            }    
+            else if(mat[i][j]<x)
+            {
+                i++;
+            }
+            else
+            j--;
+        }
+        return 0;
+    }
+    
+};
+

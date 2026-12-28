@@ -1,0 +1,48 @@
+gfg- Count Zeros in a Sorted Matrix
+https://www.geeksforgeeks.org/problems/count-zeros-in-a-sorted-matrix/1?utm_source=geeksforgeeks&utm_medium=ml_article_practice_tab&utm_campaign=article_practice_tab
+
+brute force:
+class Solution {
+  public:
+    int countZeros(vector<vector<int>>& mat) {
+        // code here
+        int n=mat.size();
+        int m=mat[0].size();
+        int count=0;
+        
+        for(int i=0; i<n; i++)
+        {
+            for(int j=0; j<m; j++)
+            {
+                if(mat[i][j]==0)
+                count++;
+            }
+        }
+        return count;
+    }
+};
+
+otimisded:
+class Solution {
+  public:
+    int countZeros(vector<vector<int>>& mat) {
+        // code here
+        int n=mat.size();
+        int m=mat[0].size();
+        
+        int i=0, j=m-1;
+        int zeroes=0;
+        
+        while(i<n && j>=0)
+        {
+            if(mat[i][j]==0)
+            {
+                zeroes+=j+1;
+                i++;
+            }
+            else
+            j--;
+        }
+        return zeroes;
+    }
+};

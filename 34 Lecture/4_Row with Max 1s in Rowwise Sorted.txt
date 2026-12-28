@@ -1,0 +1,76 @@
+gfg -Row with Max 1s in Rowwise Sorted 
+https://www.geeksforgeeks.org/problems/row-with-max-1s0023/1?utm_source=geeksforgeeks&utm_medium=ml_article_practice_tab&utm_campaign=article_practice_tab
+
+class Solution {
+  public:
+    int rowWithMax1s(vector<vector<int>> &arr) {
+        // code here
+        int maxOne=0;
+        int n= arr.size();
+        int m=arr[0].size();
+        int index=-1;
+        for(int i=0; i<n; i++)
+        {
+            int temp=0;
+            for(int j=0; j<m; j++)
+            {
+                if(arr[i][j]==1)
+                {
+                    temp++;
+                }
+            }
+            if(maxOne<temp)
+            {
+                index=i;
+                maxOne=temp;
+            }
+        }
+        return index;
+    }
+};
+
+second more optimised
+class Solution {
+  public:
+    int rowWithMax1s(vector<vector<int>> &arr) {
+        // code here
+        int maxOne=0;
+        int n= arr.size();
+        int m=arr[0].size();
+        int index=-1;
+        for(int i=0; i<n; i++)
+        {
+            int temp= upper_bound(arr[i].begin(), arr[i].end(),1) - lower_bound(arr[i].begin(), arr[i].end(),1);
+            if(maxOne<temp)
+            {
+                index=i;
+                maxOne=temp;
+            }
+            
+        }
+        return index;
+    }
+};
+
+
+third 
+class Solution {
+  public:
+    int rowWithMax1s(vector<vector<int>> &arr) {
+        int n = arr.size();
+        int m = arr[0].size();
+        int row = 0;
+        int col = m - 1;
+        int index = -1;
+
+        while (row < n && col >= 0) {
+            if (arr[row][col] == 1) {
+                index = row;
+                col--;
+            } else {
+                row++;
+            }
+        }
+        return index;
+    }
+};
